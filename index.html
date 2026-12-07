@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Oyó | Cabelos com curvaturas e terapia capilar no Belenzinho</title>
+<meta name="description" content="Salão especialista em cabelos cacheados, crespos e ondulados no Belenzinho, São Paulo. Corte a seco, coloração e mechas, tratamentos e terapia capilar. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#1d1009">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Oyó | Cabelos com curvaturas e terapia capilar">
+<meta property="og:description" content="Especialistas em cabelos cacheados, crespos e ondulados no Belenzinho. Agende pelo WhatsApp.">
+<meta property="og:image" content="https://yiszguinho.github.io/studio-oyo/img/og.jpg">
+<link rel="icon" type="image/png" href="img/logo-512.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<script>
+document.documentElement.classList.add('js');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+try {
+  var pulaAbertura = document.documentElement.classList.contains('rm') || location.hash.length > 1 || sessionStorage.getItem('oyoAbertura');
+  if (!pulaAbertura) { document.documentElement.classList.add('abrindo'); history.scrollRestoration = 'manual'; }
+} catch (e) {}
+// redes de segurança: nada fica escondido se os scripts não chegarem
+setTimeout(function () { if (!window.__introOK) document.documentElement.classList.remove('abrindo'); }, 1800);
+setTimeout(function () { if (!window.__animOK) document.documentElement.classList.remove('js', 'abrindo'); }, 4000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/logo-luz.webp">
+<link rel="preload" as="image" href="img/logo-halo.webp">
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>.abertura,.fio-faixa canvas,.curv__palco,.fundo canvas,.placa canvas,.fim__anel{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="fundo" aria-hidden="true">
+  <span class="fundo__luz fundo__luz--a"></span>
+  <span class="fundo__luz fundo__luz--b"></span>
+  <canvas id="fundoFios"></canvas>
+</div>
+
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="abertura__placa" id="aberturaPlaca">
+    <div class="abertura__camada abertura__sombra">
+      <img class="abertura__chao" src="img/logo-halo.webp" alt="" width="1024" height="1024">
+      <img class="abertura__logo" src="img/logo-luz.webp" alt="" width="1254" height="1254">
+    </div>
+    <div class="abertura__camada abertura__luz">
+      <img class="abertura__chao" src="img/logo-halo.webp" alt="" width="1024" height="1024">
+      <img class="abertura__logo" id="aberturaLogo" src="img/logo-luz.webp" alt="" width="1254" height="1254">
+    </div>
+  </div>
+</div>
+
+<div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
+
+<header class="topo" id="topo">
+  <div class="topo__in">
+    <a class="topo__marca" href="#inicio" aria-label="Studio Oyó, voltar ao início">
+      <img src="img/logo-nome.webp" alt="Studio Oyó" width="910" height="162">
+    </a>
+    <nav class="topo__menu" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#salao">Como chegar</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="topo__ig" href="https://www.instagram.com/oyostudiosp/" target="_blank" rel="noopener" aria-label="Instagram do Studio Oyó">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>
+      </a>
+      <a class="bt bt--ouro bt--p rola" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="rola__t">Agendar</span>
+      </a>
+      <button class="topo__abre" id="abreMenu" type="button" aria-expanded="false" aria-controls="gaveta">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="gaveta" id="gaveta" hidden data-lenis-prevent>
+  <div class="gaveta__in" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="gaveta__fecha" id="fechaMenu" type="button">Fechar</button>
+    <nav aria-label="Seções">
+      <a href="#curvaturas">Curvaturas</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#salao">Como chegar</a>
+    </nav>
+    <a class="bt bt--ouro" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp
+    </a>
+    <a class="gaveta__ig" href="https://www.instagram.com/oyostudiosp/" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@oyostudiosp
+    </a>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ INÍCIO ============ -->
+<section class="inicio" id="inicio">
+  <div class="inicio__grade">
+    <figure class="inicio__foto inicio__foto--a">
+      <span class="px"><img src="img/topo-1.webp" alt="Cliente sorrindo com os cachos definidos depois do atendimento no Studio Oyó" width="1102" height="1300" fetchpriority="high"></span>
+    </figure>
+
+    <div class="inicio__centro">
+      <div class="logo-topo"><div class="placa" id="placaTopo">
+        <img class="inicio__logo" id="logoTopo" src="img/logo-luz.webp" alt="Studio Oyó: cabelos com curvatura e terapia capilar" width="1254" height="1254">
+        <canvas id="relevo" aria-hidden="true"></canvas>
+      </div></div>
+      <h1 class="inicio__h">Salão especialista em cabelos cacheados, crespos e ondulados</h1>
+      <p class="inicio__p">No Belenzinho, perto do metrô Belém. Corte a seco, coloração e terapia capilar com quem entende de curvatura.</p>
+      <div class="inicio__bts">
+        <a class="bt bt--ouro rola" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="rola__t">Agendar pelo WhatsApp</span>
+        </a>
+        <a class="bt bt--linha" href="#servicos">Ver serviços</a>
+      </div>
+      <ul class="inicio__provas">
+        <li><svg class="ic ic--estrela" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-estrela"/></svg><b>5,0</b> no Google, 55 avaliações</li>
+        <li>Ter a sex 11h–19h · Sáb 9h–17h</li>
+      </ul>
+    </div>
+
+    <figure class="inicio__foto inicio__foto--b">
+      <span class="px"><img src="img/topo-2.webp" alt="Cliente com cachos longos e definidos dentro do salão" width="975" height="1300"></span>
+    </figure>
+  </div>
+
+  <div class="fio-faixa" aria-hidden="true">
+    <canvas id="fioFaixa"></canvas>
+    <ul class="fio-faixa__nomes">
+      <li>Ondulados</li><li>Cacheados</li><li>Crespos</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CURVATURAS ============ -->
+<section class="curv" id="curvaturas">
+  <div class="cx">
+    <h2 class="tit tit--centro">Todas as curvaturas são lindas</h2>
+    <p class="sub sub--centro rv">Qual é a sua? Escolha e veja como a gente cuida dela.</p>
+  </div>
+
+  <div class="curv__cena" id="curvCena">
+  <div class="cx">
+    <div class="curv__abas rv" role="tablist" aria-label="Tipo de curvatura">
+      <button class="curv__aba" role="tab" id="aba-0" aria-controls="painelCurv" aria-selected="true" data-k="0" data-nome="ondulado" type="button">
+        <span class="curv__perfil"><img src="img/perfil-1.webp" alt="" width="250" height="250"></span>Ondulados
+      </button>
+      <button class="curv__aba" role="tab" id="aba-1" aria-controls="painelCurv" aria-selected="false" tabindex="-1" data-k="2" data-nome="crespo" type="button">
+        <span class="curv__perfil"><img src="img/perfil-2.webp" alt="" width="250" height="250"></span>Crespos
+      </button>
+      <button class="curv__aba" role="tab" id="aba-2" aria-controls="painelCurv" aria-selected="false" tabindex="-1" data-k="1" data-nome="cacheado" type="button">
+        <span class="curv__perfil"><img src="img/perfil-3.webp" alt="" width="250" height="250"></span>Cacheados
+      </button>
+    </div>
+  </div>
+
+  <div class="curv__palco" aria-hidden="true"><canvas id="fioPalco"></canvas></div>
+
+  <div class="cx">
+    <div class="curv__painel" id="painelCurv" role="tabpanel" aria-labelledby="aba-0" tabindex="0">
+      <div class="curv__texto" data-painel="0">
+        <h3>Ondas com movimento</h3>
+        <p>Corte a seco pensado para dar formato e leveza, sem perder o desenho natural dos fios.</p>
+      </div>
+      <div class="curv__texto" data-painel="1" hidden>
+        <h3>Crespos com forma e volume</h3>
+        <p>Um cuidado que respeita a textura natural dos fios, do corte à finalização.</p>
+      </div>
+      <div class="curv__texto" data-painel="2" hidden>
+        <h3>Cachos com definição</h3>
+        <p>Corte, tratamento e finalização para cachos com brilho, balanço e formato.</p>
+      </div>
+      <a class="bt bt--ouro rola" id="btCurv" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário. Meu cabelo é ondulado." href="https://wa.me/5511922329793" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="rola__t">Agendar para o meu cabelo</span>
+      </a>
+    </div>
+  </div>
+  </div>
+
+  <div class="cx">
+
+    <figure class="curv__cita rv">
+      <blockquote>“O corte a seco faz muita diferença quando há diferentes curvaturas em cada parte da cabeça.”</blockquote>
+      <figcaption>Tamires Costa, cofundadora do Studio Oyó</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="serv" id="servicos">
+  <div class="cx">
+    <h2 class="tit">Serviços</h2>
+    <p class="sub rv">O valor depende do comprimento e do que o seu cabelo precisa. Chame no WhatsApp e a gente te passa certinho.</p>
+
+    <div class="serv__grade">
+      <figure class="serv__foto serv__foto--a ft">
+        <span class="px"><img src="img/salao.webp" alt="Interior do Studio Oyó: teto de madeira, hera, balcão com produtos e cadeiras" width="1120" height="1400" loading="lazy"></span>
+      </figure>
+
+      <ul class="serv__lista">
+      <li class="serv__item rv">
+        <h3>Corte a seco</h3><p>Feito com o cabelo seco, para dar forma respeitando a curvatura de cada parte da cabeça.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber o valor do corte a seco." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> o valor do corte a seco</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="serv__item rv">
+        <h3>Tratamentos capilares</h3><p>Cuidados para devolver brilho, definição e saúde aos fios.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber sobre os tratamentos capilares." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> os tratamentos capilares</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="serv__item rv">
+        <h3>Coloração e mechas</h3><p>Cor e iluminação que valorizam cada cacho.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber o valor de coloração e mechas." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> coloração e mechas</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="serv__item rv">
+        <h3>Penteados e tranças</h3><p>Para o dia a dia e para as ocasiões especiais.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber sobre penteados e tranças." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> penteados e tranças</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="serv__item rv">
+        <h3>Sobrancelhas</h3><p>Design de sobrancelhas, feito aqui no studio.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber sobre o design de sobrancelhas." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> sobrancelhas</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="serv__item rv">
+        <h3>Terapia capilar</h3><p>Cuidado com o couro cabeludo e com a saúde dos fios.</p>
+        <a class="serv__bt" data-wa="Olá! Vim pelo site do Studio Oyó e quero saber sobre a terapia capilar." href="https://wa.me/5511922329793" target="_blank" rel="noopener">Consulte<span class="vh"> a terapia capilar</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      </ul>
+
+      <figure class="serv__foto serv__foto--b ft">
+        <span class="px"><img src="img/lavatorio.webp" alt="Lavatórios do Studio Oyó, com poltronas em matelassê" width="960" height="1200" loading="lazy"></span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section class="eq" id="equipe">
+  <div class="cx">
+    <h2 class="tit">Três especialistas em curvaturas</h2>
+    <p class="sub rv">Você agenda direto com quem vai cuidar do seu cabelo.</p>
+
+    <article class="eq__linha">
+      <div class="eq__quem rv">
+        <img class="eq__rosto" src="img/eq-cris.webp" alt="Cris Figueiredo" width="320" height="320" loading="lazy">
+        <h3>Cris Figueiredo</h3>
+        <p class="eq__papel">Sócia do Studio Oyó. Cachos, corte e terapia capilar há 16 anos.</p>
+        <p class="eq__fala">“Seu cacho tem lógica. Te ensino a entender.”</p>
+        <div class="eq__bts">
+          <a class="bt bt--ouro bt--p" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário com a Cris." href="https://wa.me/5511922329793" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar com a Cris</a>
+          <a class="eq__ig" href="https://www.instagram.com/crisfigueiredotc/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@crisfigueiredotc</a>
+        </div>
+      </div>
+      <ul class="eq__fotos">
+        <li class="ft"><span class="px"><img src="img/cris-3.webp" alt="Cabelo crespo volumoso com mechas cor de mel, trabalho da Cris" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/cris-1.webp" alt="Corte curto cacheado em tom vinho, visto de costas" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/cris-4.webp" alt="Cachos curtos com mechas douradas, vistos de costas" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/cris-2.webp" alt="Corte curto em cabelo cacheado, visto de costas" width="750" height="1000" loading="lazy"></span></li>
+      </ul>
+    </article>
+
+    <article class="eq__linha">
+      <div class="eq__quem rv">
+        <img class="eq__rosto" src="img/eq-tami.webp" alt="Tamires Costa" width="320" height="320" loading="lazy">
+        <h3>Tamires Costa</h3>
+        <p class="eq__papel">Cofundadora do Studio Oyó. Especialista em cabelos com curvatura.</p>
+        <p class="eq__fala">“O corte a seco é ideal para dar forma nas diferenças de textura da cabeça.”</p>
+        <div class="eq__bts">
+          <a class="bt bt--ouro bt--p" data-num="5511926879002" data-wa="Olá, Tami! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511926879002" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar com a Tami</a>
+          <a class="eq__ig" href="https://www.instagram.com/cabeloehistoria/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@cabeloehistoria</a>
+        </div>
+      </div>
+      <ul class="eq__fotos">
+        <li class="ft"><span class="px"><img src="img/tami-4.webp" alt="Cachos longos e definidos, trabalho da Tami" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/tami-1.webp" alt="Cachos na altura do queixo com fios grisalhos e iluminados" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/tami-3.webp" alt="Cabelo ondulado longo em corte masculino" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/tami-2.webp" alt="Corte em camadas em cabelo cacheado, visto de perfil" width="750" height="1000" loading="lazy"></span></li>
+      </ul>
+    </article>
+
+    <article class="eq__linha">
+      <div class="eq__quem rv">
+        <img class="eq__rosto" src="img/eq-jeff.webp" alt="Jefferson Cardeira" width="320" height="320" loading="lazy">
+        <h3>Jefferson Cardeira</h3>
+        <p class="eq__papel">Sócio-fundador do Studio Oyó. Cabelos cacheados, ondulados e crespos.</p>
+        <p class="eq__fala">“Transformo cabelos respeitando sua identidade.”</p>
+        <div class="eq__bts">
+          <a class="bt bt--ouro bt--p" data-num="5511993793609" data-wa="Olá, Jeff! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511993793609" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar com o Jeff</a>
+          <a class="eq__ig" href="https://www.instagram.com/jefferson.cardeira/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@jefferson.cardeira</a>
+        </div>
+      </div>
+      <ul class="eq__fotos">
+        <li class="ft"><span class="px"><img src="img/jeff-1.webp" alt="Cabelo crespo com volume e definição, trabalho do Jeff" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/jeff-4.webp" alt="Cachos com mechas loiras iluminadas" width="800" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/jeff-2.webp" alt="Corte masculino com cachos no topo" width="750" height="1000" loading="lazy"></span></li>
+        <li class="ft"><span class="px"><img src="img/jeff-3.webp" alt="Corte curto ondulado na altura do queixo" width="750" height="1000" loading="lazy"></span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÕES ============ -->
+<section class="av" id="avaliacoes">
+  <svg class="arco arco--cima" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 20 Q50 2 100 20Z"/></svg>
+  <svg class="arco arco--baixo" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0 Q50 18 100 0Z"/></svg>
+  <div class="cx av__in">
+    <h2 class="tit">Quem vem, volta</h2>
+    <p class="av__num"><span>5,0</span>
+      <span class="av__estrelas" role="img" aria-label="5 de 5 estrelas">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-estrela"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-estrela"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-estrela"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-estrela"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-estrela"/></svg>
+        </span>
+    </p>
+    <p class="av__leg">Nota no Google, com 55 avaliações.</p>
+
+    <ul class="av__lista">
+      <li><blockquote>“Veio pra suprir a necessidade que nós cacheadas tínhamos no bairro, eu adorei!”</blockquote><cite>Vivian Perpétuo</cite></li>
+      <li><blockquote>“Corto já há algum tempo com a Tamires Costa e sempre saio mega satisfeita com o resultado e cuidado em todo o processo.”</blockquote><cite>Amanda Silva dos Santos</cite></li>
+      <li><blockquote>“Fui muito bem recebido lá e o Jeff corta muito bem cabelos, além de ser um especialista em cachos.”</blockquote><cite>Enrique Emanuel</cite></li>
+      <li><blockquote>“Entenderam exatamente o que eu queria, qual o meu estilo e fizeram um ótimo trabalho.”</blockquote><cite>Ju Palotti</cite></li>
+      <li><blockquote>“Equipe muito atenciosa, que te deixa à vontade desde a chegada. O espaço é super acolhedor!”</blockquote><cite>Sirlene Farias</cite></li>
+      <li><blockquote>“Local aconchegante e pertinho do metrô! Vale super a pena.”</blockquote><cite>Karoline Caldeira</cite></li>
+    </ul>
+
+    <a class="bt bt--linha bt--escuro" href="https://www.google.com/maps/search/?api=1&query=Studio+Oy%C3%B3+R.+J%C3%BAlio+de+Castilhos+1055+Belenzinho" target="_blank" rel="noopener">Ver no Google Maps</a>
+  </div>
+</section>
+
+<!-- ============ O SALÃO / COMO CHEGAR ============ -->
+<section class="sal" id="salao">
+  <div class="cx">
+    <h2 class="tit">Como chegar</h2>
+    <p class="sub rv">“Cada detalhe do nosso espaço foi pensado para você desacelerar, cuidar dos seus fios e sair daqui se sentindo incrível.”</p>
+
+    <div class="sal__grade">
+      <figure class="sal__foto ft">
+        <span class="px"><img src="img/fachada.webp" alt="Fachada do Studio Oyó, com o letreiro dourado Studio Oyó, cabelos com curvaturas" width="1120" height="1400" loading="lazy"></span>
+      </figure>
+      <div class="sal__info rv">
+        <h3>Endereço</h3>
+        <address>R. Júlio de Castilhos, 1055<br>Belenzinho, São Paulo, SP<br>Perto do metrô Belém</address>
+        <h3>Horário</h3>
+        <table class="sal__horas">
+          <tbody>
+            <tr><th scope="row">Terça a sexta</th><td>11h às 19h</td></tr>
+            <tr><th scope="row">Sábado</th><td>9h às 17h</td></tr>
+            <tr><th scope="row">Domingo e segunda</th><td>Fechado</td></tr>
+          </tbody>
+        </table>
+        <div class="sal__bts">
+          <a class="bt bt--ouro" href="https://www.google.com/maps/dir/?api=1&destination=Studio+Oy%C3%B3%2C+R.+J%C3%BAlio+de+Castilhos%2C+1055+-+Belenzinho%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener">Traçar rota</a>
+          <a class="bt bt--linha" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>(11) 92232-9793</a>
+        </div>
+      </div>
+      <div class="sal__mapa" id="mapa">
+        <iframe title="Mapa: Studio Oyó, R. Júlio de Castilhos, 1055, Belenzinho" src="https://www.google.com/maps?q=Studio+Oy%C3%B3+R.+J%C3%BAlio+de+Castilhos,+1055+Belenzinho&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <button class="sal__mexer" id="mexerMapa" type="button">Toque para mexer no mapa</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="fim" id="agendar">
+  <canvas class="fim__anel" id="anel" aria-hidden="true"></canvas>
+  <div class="cx fim__in">
+    <h2 class="fim__h">Aqui seu cabelo é protagonista</h2>
+    <p class="sub sub--centro rv">Cachos, crespos e ondulados. Agende o seu horário.</p>
+    <a class="bt bt--ouro bt--g rola rv" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="rola__t">Agendar pelo WhatsApp</span>
+    </a>
+    <p class="fim__valores rv">Beleza <span aria-hidden="true">·</span> Autenticidade <span aria-hidden="true">·</span> Conexão</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="cx rodape__in">
+    <p><b>Studio Oyó</b> · Cabelos com curvaturas e terapia capilar</p>
+    <p>R. Júlio de Castilhos, 1055, Belenzinho, São Paulo, SP · Ter a sex 11h–19h, sáb 9h–17h</p>
+    <p class="rodape__redes">
+      <a href="https://www.instagram.com/oyostudiosp/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@oyostudiosp</a>
+      <a data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>(11) 92232-9793</a>
+    </p>
+  </div>
+</footer>
+
+<a class="flut" id="flut" data-wa="Olá! Vim pelo site do Studio Oyó e quero agendar um horário." href="https://wa.me/5511922329793" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9L12 2.6Z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></symbol>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="app.js"></script>
+<script type="module" src="fundo.js"></script>
+<script type="module" src="fio.js"></script>
+<script type="module" src="relevo.js"></script>
+</body>
+</html>
