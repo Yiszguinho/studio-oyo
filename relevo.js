@@ -54,7 +54,8 @@ function iniciar() {
   let pronto = false, visivel = true, rodando = false, alvoX = -0.5, alvoY = 0.45, ultimoMouse = -1e9;
   function tamanho() {
     const w = cv.clientWidth; if (!w) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, celular ? 1.5 : 2, 1100 / w)); renderer.setSize(w, w, false);
+    // celular: a tela tem 3 pontos por px e a logo ocupa quase a largura toda; desenhar com menos deixava a logo borrada
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, celular ? 3 : 2, (celular ? 1640 : 1100) / w)); renderer.setSize(w, w, false);
     if (pronto) renderer.render(cena, cam);
   }
   new ResizeObserver(tamanho).observe(cv);
@@ -76,15 +77,21 @@ function iniciar() {
     }, { passive: true });
   }
 
-  // celular: a luz passeia a 30 quadros por segundo e espera enquanto o dedo rola a página
-  let ultRol = -1e9, ultQ = 0;
+  // celular: sem mouse, a luz passeia sozinha (mais larga e mais rápida que no computador) e a logo inclina junto com ela.
+  // 30 quadros por segundo, e espera enquanto o dedo rola a página.
+  let ultRol = -1e9, ultQ = 0, incl = 0;
+  const inclina = celular && !semMov && window.gsap ? window.gsap.quickSetter(caixa, 'css') : null;
+  if (inclina) window.gsap.set(caixa, { transformPerspective: 900 });
   if (celular) addEventListener('scroll', () => { ultRol = performance.now(); }, { passive: true });
   function passo(t) {
     if (!visivel || document.hidden) { rodando = false; return; }
     if (celular && (t - ultRol < 160 || t - ultQ < 30)) { requestAnimationFrame(passo); return; }
     ultQ = t;
-    if (t - ultimoMouse > 2600) { alvoX = Math.cos(t * 0.00042) * 0.85; alvoY = Math.sin(t * 0.00031) * 0.6 + 0.15; }
-    const l = U.uLuz.value; l.x += (alvoX - l.x) * 0.06; l.y += (alvoY - l.y) * 0.06;
+    if (celular) { alvoX = Math.cos(t * 0.00105) * 1.25; alvoY = Math.sin(t * 0.00079) * 0.85 + 0.15; }
+    else if (t - ultimoMouse > 2600) { alvoX = Math.cos(t * 0.00042) * 0.85; alvoY = Math.sin(t * 0.00031) * 0.6 + 0.15; }
+    const l = U.uLuz.value, f = celular ? 0.12 : 0.06; l.x += (alvoX - l.x) * f; l.y += (alvoY - l.y) * f;
+    // durante a abertura a logo fica reta (a que voa pousa em cima dela); depois a inclinação entra aos poucos
+    if (inclina) { incl += ((raiz.classList.contains('abrindo') ? 0 : 1) - incl) * 0.06; inclina({ rotationY: l.x * 4.6 * incl, rotationX: l.y * 4 * incl }); }
     renderer.render(cena, cam);
     requestAnimationFrame(passo);
   }
